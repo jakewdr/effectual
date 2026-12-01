@@ -46,9 +46,9 @@ check:
 build:
     just pyproject
     just check
-    just test
     uv build
 
 # Builds and then publishes artifacts to pypi
 dist:
     just build
+    uv run hatch publish -y

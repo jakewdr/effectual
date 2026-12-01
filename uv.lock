@@ -364,7 +364,7 @@ wheels = [
 
 [[package]]
 name = "effectual"
-version = "0.8.18"
+version = "0.8.19"
 source = { editable = "." }
 dependencies = [
     { name = "blake3" },
