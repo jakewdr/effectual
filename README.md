@@ -26,7 +26,7 @@ If you want minimal setup then you can use the [effectual-template](https://gith
 
 ## DIY
 
-First make sure you have [uv installed](https://docs.astral.sh/uv/getting-started/installation/#installation-methods) and [updated](https://docs.astral.sh/uv/getting-started/installation/#upgrading-uv):
+First make sure you have uv [installed](https://docs.astral.sh/uv/getting-started/installation/#installation-methods) and [updated](https://docs.astral.sh/uv/getting-started/installation/#upgrading-uv):
 
     uv self update
 
@@ -74,7 +74,7 @@ This is like what what [Rollup](https://rollupjs.org/) does for Vite
 
 ### Requirements
 
-To build the project from source you need two tools:
+To build the project from source you need two cli tools:
 
 1) [uv](https://docs.astral.sh/uv/#getting-started)
 2) [justfile](https://just.systems/man/en/installation.html)

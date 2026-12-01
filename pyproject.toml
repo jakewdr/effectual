@@ -47,18 +47,14 @@ build.targets.wheel.exclude = [
     "justfile",
     "README.md",
     "uv.lock",
-    "pyproject.toml",
-    "tox.toml",
-    "./tests"
+    "pyproject.toml"
 ]
 build.targets.sdist.exclude = [
     ".editorconfig",
     "justfile",
     "README.md",
     "uv.lock",
-    "pyproject.toml",
-    "tox.toml",
-    "./tests/"
+    "pyproject.toml"
 ]
 
 [tool.ruff]
