@@ -12,7 +12,7 @@ setup:
     uv sync
     just --list
 
-# Bumps the versions of installed Python pacakges#
+# Bumps the versions of installed Python pacakges
 bump:
     uv lock --upgrade
     uv sync
