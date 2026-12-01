@@ -42,11 +42,6 @@ check:
     just lint
     just format
 
-# Runs tox which hence runs pytests
-alias tox := test
-test:
-    uv run tox
-
 # Builds distributable tar.gz and wheels after performing checks
 build:
     just pyproject

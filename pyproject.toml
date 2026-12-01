@@ -35,11 +35,8 @@ environments = [ "implementation_name == 'cpython'" ]
 dev = [
     "hatch>=1.14",
     "pyproject-fmt>=2.30.3",
-    "pytest>=9.1.1",
     "ruff>=0.8.1",
     "rust-just>=1.59",
-    "tox>=4.67.1",
-    "tox-uv>=1.37",
     "ty>=0.0.84",
 ]
 
