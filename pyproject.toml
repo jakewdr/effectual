@@ -27,7 +27,7 @@ dependencies = [
     "termcolor>=2.4",
     "watchfiles>=0.24",
 ]
-urls.Homepage = "https://github.com/effectualpy/effectual"
+urls.Homepage = "https://github.com/jakewdr/effectual"
 scripts.efec = "effectual:main"
 environments = [ "implementation_name == 'cpython'" ]
 
