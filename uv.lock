@@ -2,8 +2,8 @@ version = 1
 revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
-    "python_full_version >= '3.12' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
+    "python_full_version >= '3.12' and sys_platform == 'emscripten'",
     "(python_full_version >= '3.12' and python_full_version < '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten') or (python_full_version < '3.12' and platform_python_implementation != 'PyPy')",
     "(python_full_version < '3.12' and platform_python_implementation == 'PyPy') or (platform_python_implementation == 'PyPy' and sys_platform != 'emscripten')",
 ]
@@ -370,7 +370,6 @@ version = "0.8.18"
 source = { editable = "." }
 dependencies = [
     { name = "blake3" },
-    { name = "click" },
     { name = "python-minifier" },
     { name = "rtoml" },
     { name = "termcolor" },
@@ -389,7 +388,6 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "blake3", specifier = ">=1.0.11" },
-    { name = "click", specifier = ">=8.1.7" },
     { name = "python-minifier", specifier = ">=2.11.3" },
     { name = "rtoml", specifier = ">=0.11" },
     { name = "termcolor", specifier = ">=2.4" },
