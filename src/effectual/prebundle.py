@@ -1,8 +1,7 @@
-import os
 import subprocess
 from pathlib import Path
 
-from .colors import errorColor, tagColor
+from .colors import errorColor
 from .tomlHash import loadToml
 
 

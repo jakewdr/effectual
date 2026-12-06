@@ -5,6 +5,7 @@ from typing import Any
 
 from .colors import completeColor, fileColor, folderColor, tagColor
 from .minification import minifyFile, minifyToString
+from .prebundle import preparePackages
 from .tomlHash import dumpHashes, getHash, loadConfig, loadToml
 
 
@@ -124,7 +125,7 @@ def main() -> None:
     else:
         with open(uvHashPath, "x") as file:
             dumpHashes(currentHash, file)
-        __import__(".prebundle").preparePackages()
+        preparePackages()
 
     bundleFiles(
         sourceDirectory,
