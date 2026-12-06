@@ -16,6 +16,7 @@ setup:
 bump:
     uv lock --upgrade
     uv sync
+    just pyproject
 
 # Formats Python source files
 alias fmt := format

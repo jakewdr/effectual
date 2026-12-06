@@ -6,6 +6,7 @@ from typing import Any
 from .colors import completeColor, fileColor, folderColor, tagColor
 from .minification import minifyFile, minifyToString
 from .tomlHash import dumpHashes, getHash, loadConfig, loadToml
+from .prebundle import preparePackages
 
 
 def bundleFiles(
@@ -118,13 +119,13 @@ def main() -> None:
         if currentHash["hashes"] != lastHash:
             with open(uvHashPath, "w") as file:
                 dumpHashes(currentHash, file)
-            __import__(".prebundle").preparePackages()
+            preparePackages()
         else:
             freshHash = False
     else:
         with open(uvHashPath, "x") as file:
             dumpHashes(currentHash, file)
-        __import__(".prebundle").preparePackages()
+        preparePackages()
 
     bundleFiles(
         sourceDirectory,

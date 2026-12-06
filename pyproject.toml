@@ -37,7 +37,7 @@ dev = [
     "pyproject-fmt>=2.30.3",
     "ruff>=0.8.1",
     "rust-just>=1.59",
-    "ty>=0.0.84",
+    "ty>=1",
 ]
 
 [tool.hatch]
