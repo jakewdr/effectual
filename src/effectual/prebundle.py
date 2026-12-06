@@ -1,4 +1,5 @@
 import os
+import subprocess
 from pathlib import Path
 
 from .colors import errorColor, tagColor
@@ -16,15 +17,22 @@ def preparePackages() -> None:
             arguments: list[str] = ["--no-compile", "--quiet", "--no-binary=none"]
 
             pathToInstallTo: str = "./.effectual_cache/cachedPackages"
-            argumentString: str = " ".join(arguments)
 
             if Path(pathToInstallTo).exists():
                 __import__("shutil").rmtree(pathToInstallTo)  # Lazy import
 
-            for key in packages:
-                print(f"{tagColor('installing')} || {key}")
-                os.system(
-                    f'uv pip install "{key}" {argumentString} --target {pathToInstallTo}'
-                )
+            subprocess.run(
+                [
+                    "uv",
+                    "pip",
+                    "install",
+                    *packages,
+                    *arguments,
+                    "--target",
+                    pathToInstallTo,
+                ],
+                check=True,
+            )
+
     except ConnectionError:
         print(errorColor("No internet connection"))
