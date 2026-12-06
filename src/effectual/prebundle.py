@@ -33,5 +33,5 @@ def preparePackages() -> None:
                 check=True,
             )
 
-    except ConnectionError:
+    except subprocess.CalledProcessError:
         print(errorColor("No internet connection"))
