@@ -27,7 +27,7 @@ def bundleFiles(
         freshHash (bool): Is the pyproject hash different then previously?
     """
     Path(outputDirectory).mkdir(parents=True, exist_ok=True)
-    outputPath: Path = Path(f"{outputDirectory}/{outputFileName}")
+    outputPath: Path = Path(outputDirectory / outputFileName)
     # TODO check for trailing slash
 
     totalSize: int = int(0)
