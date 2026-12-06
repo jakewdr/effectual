@@ -1,3 +1,4 @@
+import os
 import zipfile
 from pathlib import Path
 from time import perf_counter
@@ -32,6 +33,7 @@ def bundleFiles(
     # TODO check for trailing slash
 
     totalSize: int = int(0)
+    SKIP = frozenset({".pyc", ".pyd", ".pyi", ".exe", ".typed", ".so", ".lock"})
 
     with zipfile.ZipFile(
         outputPath,
@@ -43,25 +45,22 @@ def bundleFiles(
         if cachePath.exists():
             if any(Path.iterdir(cachePath)):
                 print(f"{tagColor('bundling')}   || uv dependencies")
-                for cachedFile in cachePath.rglob("*"):
-                    if cachedFile.is_dir() and not any(cachedFile.iterdir()):
-                        continue
-                    totalSize += cachedFile.stat().st_size
-                    stringCachedFile = str(cachedFile)
-                    if (
-                        cachedFile.suffix
-                        in (".pyc", ".pyd", "pyi", ".exe", ".typed", ".so")
-                        or "__pycache__" in stringCachedFile
-                        or ".dist-info" in stringCachedFile
-                        or ".lock" in stringCachedFile
-                        # Removes precompiled files alongside binaries and bloat
-                    ):
-                        continue
-                    else:
-                        if cachedFile.suffix == ".py" and minification and freshHash:
-                            minifyFile(cachedFile)
-                        arcName: str = str(cachedFile.relative_to(cachePath))
-                        bundler.write(cachedFile, arcname=arcName)
+                for root, dirs, files in os.walk(cachePath):
+                    dirs[:] = [
+                        dir
+                        for dir in dirs
+                        if dir != "__pycache__" and not dir.endswith(".dist-info")
+                    ]
+                    rootPath = Path(root)
+                    for name in files:
+                        filePath = rootPath / name
+                        totalSize += filePath.stat().st_size
+                        if filePath.suffix in SKIP:
+                            continue
+                        elif filePath.suffix == ".py" and minification and freshHash:
+                            minifyFile(filePath)
+                        arcName: str = str(filePath.relative_to(cachePath))
+                        bundler.write(filePath, arcname=arcName)
 
         for pyFile in Path(sourceDirectory).rglob("*.py"):
             print(f"{tagColor('bundling')}   || {pyFile.name} {fileColor(pyFile)}")
