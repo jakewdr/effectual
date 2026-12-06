@@ -72,6 +72,4 @@ def getHash(filePath: Path) -> str:
     Returns:
         str: String of the hash
     """
-    with open(filePath, "rb") as file:
-        fileHash = blake3(file.read()).hexdigest()
-    return fileHash
+    return blake3().update_mmap(filePath).hexdigest()

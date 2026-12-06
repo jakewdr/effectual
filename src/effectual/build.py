@@ -5,7 +5,6 @@ from time import perf_counter
 from typing import Any
 
 from .colors import completeColor, fileColor, folderColor, tagColor
-from .minification import minifyFile, minifyToString
 from .prebundle import preparePackages
 from .tomlHash import dumpHashes, getHash, loadConfig, loadToml
 
@@ -34,6 +33,9 @@ def bundleFiles(
 
     totalSize: int = int(0)
     SKIP = frozenset({".pyc", ".pyd", ".pyi", ".exe", ".typed", ".so", ".lock"})
+
+    if minification:
+        from .minification import minifyFile, minifyToString
 
     with zipfile.ZipFile(
         outputPath,
@@ -118,7 +120,7 @@ def main() -> None:
         if currentHash["hashes"] != lastHash:
             with open(uvHashPath, "w") as file:
                 dumpHashes(currentHash, file)
-            __import__(".prebundle").preparePackages()
+            preparePackages()
         else:
             freshHash = False
     else:
