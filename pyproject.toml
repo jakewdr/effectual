@@ -5,7 +5,7 @@ requires = [ "hatchling" ]
 [project]
 name = "effectual"
 version = "0.8.20"
-description = "A python package/script bundler"
+description = "performant source file and depedency to .pyz compiler written for uv "
 readme = "README.md"
 license = "MIT"
 authors = [ { name = "jake", email = "jakewdr@proton.me" } ]
