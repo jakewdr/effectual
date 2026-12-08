@@ -23,6 +23,7 @@ alias fmt := format
 format:
     uv run ruff format --config pyproject.toml
 
+# Formats pyproject.toml
 [script]
 pyproject:
     from pyproject_fmt import run
@@ -51,5 +52,7 @@ build:
 
 # Builds and then publishes artifacts to pypi
 dist:
+    uv lock
+    uv sync
     just build
     uv run hatch publish -y
