@@ -5,7 +5,7 @@ requires = [ "hatchling" ]
 [project]
 name = "effectual"
 version = "0.8.20"
-description = "performant source file and depedency to .pyz compiler written for uv "
+description = "performant source file and depedency to .pyz compiler written for uv"
 readme = "README.md"
 license = "MIT"
 authors = [ { name = "jake", email = "jakewdr@proton.me" } ]
@@ -34,6 +34,8 @@ environments = [ "implementation_name == 'cpython'" ]
 dev = [
     "hatch>=1.14",
     "pyproject-fmt>=2.30.3",
+    "pytest>=9.2",
+    "pytest-beartype>=0.3",
     "ruff>=0.8.1",
     "rust-just>=1.59",
     "ty>=1",
@@ -128,3 +130,9 @@ skip_wrap_for_keys = []
 
 [tool.ty]
 src.include = [ "./src/effectual" ]
+
+[tool.pytest]
+ini_options.minversion = "9.0"
+ini_options.beartype_packages = [ "effectual" ]
+ini_options.beartype_test_fixtures = true
+ini_options.beartype_tests = true
