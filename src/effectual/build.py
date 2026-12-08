@@ -5,8 +5,8 @@ from typing import Any
 
 from .colors import completeColor, fileColor, folderColor, tagColor
 from .minification import minifyFile, minifyToString
-from .tomlHash import dumpHashes, getHash, loadConfig, loadToml
 from .prebundle import preparePackages
+from .tomlHash import dumpHashes, getHash, loadConfig, loadToml
 
 
 def bundleFiles(
