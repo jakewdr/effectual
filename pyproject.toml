@@ -1,13 +1,14 @@
 [build-system]
-build-backend = "hatchling.build"
-requires = [ "hatchling" ]
+build-backend = "uv_build"
+requires = [ "uv-build>=0.13.4,<0.14" ]
 
 [project]
 name = "effectual"
-version = "0.8.20"
-description = "performant source file and depedency to .pyz compiler written for uv"
+version = "0.8.21"
+description = "performant source file and dependency to .pyz compiler written for uv"
 readme = "README.md"
 license = "MIT"
+license-files = [ "LICENSE" ]
 authors = [ { name = "jake", email = "jakewdr@proton.me" } ]
 requires-python = ">=3.11"
 classifiers = [
@@ -32,7 +33,6 @@ environments = [ "implementation_name == 'cpython'" ]
 
 [dependency-groups]
 dev = [
-    "hatch>=1.14",
     "pyproject-fmt>=2.30.3",
     "pytest>=9.2",
     "pytest-beartype>=0.3",
@@ -41,10 +41,9 @@ dev = [
     "ty>=1",
 ]
 
-[tool.hatch]
-build.reproducible = true
-build.targets.wheel.exclude = [ ".editorconfig", "justfile", "README.md", "uv.lock", "pyproject.toml" ]
-build.targets.sdist.exclude = [ ".editorconfig", "justfile", "README.md", "uv.lock", "pyproject.toml" ]
+[tool.uv]
+build-backend.source-exclude = [ ".editorconfig", "justfile", "uv.lock" ]
+build-backend.wheel-exclude = [ "README.md", "pyproject.toml" ]
 
 [tool.ruff]
 target-version = "py311"
