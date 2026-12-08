@@ -5,7 +5,6 @@ from time import perf_counter
 from typing import Any
 
 from .colors import completeColor, fileColor, folderColor, tagColor
-from .minification import minifyFile, minifyToString
 from .prebundle import preparePackages
 from .tomlHash import dumpHashes, getHash, loadConfig, loadToml
 
