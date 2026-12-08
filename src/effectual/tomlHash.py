@@ -58,7 +58,7 @@ def dumpHashes(hashesToDump: dict[str, dict[str, str]], file: TextIOWrapper) -> 
 
     Args:
         hashesToDump (dict[str, dict[str, str]]): Dictionary of hashes to dump as toml
-        file (_type_): File object
+        file (TextIOWrapper): File object
     """
     rtoml.dump(hashesToDump, file, pretty=False)
 
