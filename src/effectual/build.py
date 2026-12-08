@@ -1,3 +1,4 @@
+import os
 import zipfile
 from pathlib import Path
 from time import perf_counter
@@ -28,10 +29,14 @@ def bundleFiles(
         freshHash (bool): Is the pyproject hash different then previously?
     """
     Path(outputDirectory).mkdir(parents=True, exist_ok=True)
-    outputPath: Path = Path(f"{outputDirectory}/{outputFileName}")
+    outputPath: Path = Path(outputDirectory / outputFileName)
     # TODO check for trailing slash
 
     totalSize: int = int(0)
+    SKIP = frozenset({".pyc", ".pyd", ".pyi", ".exe", ".typed", ".so", ".lock"})
+
+    if minification:
+        from .minification import minifyFile, minifyToString
 
     with zipfile.ZipFile(
         outputPath,
@@ -43,25 +48,22 @@ def bundleFiles(
         if cachePath.exists():
             if any(Path.iterdir(cachePath)):
                 print(f"{tagColor('bundling')}   || uv dependencies")
-                for cachedFile in cachePath.rglob("*"):
-                    if cachedFile.is_dir() and not any(cachedFile.iterdir()):
-                        continue
-                    totalSize += cachedFile.stat().st_size
-                    stringCachedFile = str(cachedFile)
-                    if (
-                        cachedFile.suffix
-                        in (".pyc", ".pyd", "pyi", ".exe", ".typed", ".so")
-                        or "__pycache__" in stringCachedFile
-                        or ".dist-info" in stringCachedFile
-                        or ".lock" in stringCachedFile
-                        # Removes precompiled files alongside binaries and bloat
-                    ):
-                        continue
-                    else:
-                        if cachedFile.suffix == ".py" and minification and freshHash:
-                            minifyFile(cachedFile)
-                        arcName: str = str(cachedFile.relative_to(cachePath))
-                        bundler.write(cachedFile, arcname=arcName)
+                for root, dirs, files in os.walk(cachePath):
+                    dirs[:] = [
+                        dir
+                        for dir in dirs
+                        if dir != "__pycache__" and not dir.endswith(".dist-info")
+                    ]
+                    rootPath = Path(root)
+                    for name in files:
+                        filePath = rootPath / name
+                        totalSize += filePath.stat().st_size
+                        if filePath.suffix in SKIP:
+                            continue
+                        elif filePath.suffix == ".py" and minification and freshHash:
+                            minifyFile(filePath)
+                        arcName: str = str(filePath.relative_to(cachePath))
+                        bundler.write(filePath, arcname=arcName)
 
         for pyFile in Path(sourceDirectory).rglob("*.py"):
             print(f"{tagColor('bundling')}   || {pyFile.name} {fileColor(pyFile)}")
@@ -103,11 +105,11 @@ def main() -> None:
     startTime = perf_counter()
 
     Path("./.effectual_cache/").mkdir(parents=True, exist_ok=True)
-    if Path("./.effectual_cache/CACHEDIR.TAG").exists():
-        pass
-    else:
+    try:
         with open(Path("./.effectual_cache/CACHEDIR.TAG"), "x") as file:
             file.write("Signature: 8a477f597d28d172789f06886806bc55")
+    except FileExistsError:
+        pass
     currentHash["hashes"] = dict()
     currentHash["hashes"]["pyproject"] = getHash(Path("./pyproject.toml"))
     currentHash["hashes"]["lock"] = getHash(Path("./uv.lock"))
