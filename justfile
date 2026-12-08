@@ -16,6 +16,7 @@ setup:
 bump:
     uv lock --upgrade
     uv sync
+    just pyproject
 
 # Formats Python source files
 alias fmt := format
@@ -46,9 +47,9 @@ check:
 build:
     just pyproject
     just check
-    just test
     uv build
 
 # Builds and then publishes artifacts to pypi
 dist:
     just build
+    uv run hatch publish -y

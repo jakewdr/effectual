@@ -9,7 +9,7 @@ def preparePackages() -> None:
     """Installs relevant dependencies"""
     try:
         packages: list[str] = (
-            loadToml("./pyproject.toml").get("project").get("dependencies")  # ty: ignore[ missing-union-attribute]
+            loadToml("./pyproject.toml").get("project").get("dependencies")  # ty: ignore[missing-union-attribute]
         )
 
         if len(packages) != 0:

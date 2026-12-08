@@ -4,7 +4,7 @@ requires = [ "hatchling" ]
 
 [project]
 name = "effectual"
-version = "0.8.18"
+version = "0.8.19"
 description = "A python package/script bundler"
 readme = "README.md"
 license = "MIT"
@@ -36,29 +36,13 @@ dev = [
     "pyproject-fmt>=2.30.3",
     "ruff>=0.8.1",
     "rust-just>=1.59",
-    "ty>=0.0.84",
+    "ty>=1",
 ]
 
 [tool.hatch]
 build.reproducible = true
-build.targets.wheel.exclude = [
-    ".editorconfig",
-    "justfile",
-    "README.md",
-    "uv.lock",
-    "pyproject.toml",
-    "tox.toml",
-    "./tests"
-]
-build.targets.sdist.exclude = [
-    ".editorconfig",
-    "justfile",
-    "README.md",
-    "uv.lock",
-    "pyproject.toml",
-    "tox.toml",
-    "./tests/"
-]
+build.targets.wheel.exclude = [ ".editorconfig", "justfile", "README.md", "uv.lock", "pyproject.toml" ]
+build.targets.sdist.exclude = [ ".editorconfig", "justfile", "README.md", "uv.lock", "pyproject.toml" ]
 
 [tool.ruff]
 target-version = "py311"
