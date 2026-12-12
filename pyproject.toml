@@ -4,7 +4,7 @@ requires = [ "uv-build>=0.13.4,<0.14" ]
 
 [project]
 name = "effectual"
-version = "0.8.21"
+version = "0.8.22"
 description = "performant source file and dependency to .pyz compiler written for uv"
 readme = "README.md"
 license = "MIT"
