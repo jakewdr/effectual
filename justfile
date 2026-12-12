@@ -1,4 +1,5 @@
 set minimum-version := '1.55.0'
+set dotenv-load := true
 set script-interpreter := ['uv', 'run', '--script']
 
 [windows]
@@ -23,6 +24,7 @@ alias fmt := format
 format:
     uv run ruff format --config pyproject.toml
 
+# Formats pyproject.toml
 [script]
 pyproject:
     from pyproject_fmt import run
@@ -47,9 +49,11 @@ check:
 build:
     just pyproject
     just check
-    uv build
+    uv build --clear
 
 # Builds and then publishes artifacts to pypi
 dist:
+    uv lock
+    uv sync
     just build
-    uv run hatch publish -y
+    uv publish --check-url https://pypi.org/simple

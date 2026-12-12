@@ -1,6 +1,10 @@
 from pathlib import Path
 
-from termcolor import colored
+RESET: str = "\033[0m"
+RED: str = "\033[31m"
+YELLOW: str = "\033[33m"
+BLUE: str = "\033[34m"
+LIGHT_MAGENTA: str = "\033[95m"
 
 
 def fileColor(filePath: Path) -> str:
@@ -12,7 +16,7 @@ def fileColor(filePath: Path) -> str:
     Returns:
         str: Output string
     """
-    return colored(f"{str(round(filePath.stat().st_size / 1024, 1))}kB", "yellow")
+    return f"{YELLOW}{round(filePath.stat().st_size / 1024, 1)}kB{RESET}"
 
 
 def tagColor(nameOfTag: str) -> str:
@@ -24,7 +28,7 @@ def tagColor(nameOfTag: str) -> str:
     Returns:
         str: Output string
     """
-    return colored(f"[{nameOfTag.upper()}]", "blue")
+    return f"{BLUE}[{nameOfTag.upper()}]{RESET}"
 
 
 def errorColor(errorString: str) -> str:
@@ -36,7 +40,7 @@ def errorColor(errorString: str) -> str:
     Returns:
         str: Output string
     """
-    return colored(errorString, "red")
+    return f"{RED}{errorString}{RESET}"
 
 
 def folderColor(sizeOfFolder: int) -> str:
@@ -48,7 +52,7 @@ def folderColor(sizeOfFolder: int) -> str:
     Returns:
         str: Output string
     """
-    return colored(f"{round((sizeOfFolder / 1024), 3)}kB", "yellow")
+    return f"{YELLOW}{round((sizeOfFolder / 1024), 3)}kB{RESET}"
 
 
 def completeColor(completeString: str) -> str:
@@ -60,4 +64,4 @@ def completeColor(completeString: str) -> str:
     Returns:
         str: Output string
     """
-    return colored(completeString, "light_magenta")
+    return f"{LIGHT_MAGENTA}{completeString}{RESET}"

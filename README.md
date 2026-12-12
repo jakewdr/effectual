@@ -6,31 +6,24 @@
 
 ## Why?
 
-Sometimes you want a single portable Python executable file without having to make a platform specific executable (with tools such as [pyinstaller](https://pyinstaller.org/en/stable/) or [nuitka](https://nuitka.net/)) or a .pyz file without dependencies
+To create portable Python executable file without having to make a platform specific executable (with tools such as [pyinstaller](https://pyinstaller.org/en/stable/) or [nuitka](https://nuitka.net/)) or a .pyz archive without dependencies
 
 ## When not to use this
 
-- The python package requires access to specific files like [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter/wiki/Packaging#windows-pyinstaller-auto-py-to-exe) and [Pillow](https://python-pillow.org/)
-- Incredibly version specific code, for example something that won't run on a slightly different python version or operating system
-- The output bundle needs to include packages that aren't mostly written in python (such as packages written with [maturin](https://github.com/pyo3/maturin))
-
-## Is this production ready
-
-No
+- Environment specific code, for example something that won't run on a slightly different Python version or operating system
+- The output bundle needs to include packages that aren't mostly written in python (such as packages written with [maturin](https://github.com/pyo3/maturin)) and packages which ship C code
 
 # Setup
 
 ## Template
 
-If you want minimal setup then you can use the [effectual-template](https://github.com/effectualpy/effectual-template)
+If you want minimal setup then you can use the [effectual-template](https://github.com/effectualpy/effectual-template) (this will be revamped soon)
 
 ## DIY
 
-First make sure you have uv [installed](https://docs.astral.sh/uv/getting-started/installation/#installation-methods) and [updated](https://docs.astral.sh/uv/getting-started/installation/#upgrading-uv):
+First make sure you have uv [installed](https://docs.astral.sh/uv/getting-started/installation/#installation-methods) and [updated](https://docs.astral.sh/uv/getting-started/installation/#upgrading-uv)
 
-    uv self update
-
-Furthermore if you haven't already created a project run:
+If you haven't already created a project run:
 
     uv init
 
@@ -50,17 +43,9 @@ minification = true
 compressionLevel = 5
 ```
 
-Note you must have a \_\_main\_\_.py entrypoint in the source directory for this to work
+Note you must have a \_\_main\_\_.py file in the source directory as .pyz archives need one as an entrypoint
 
 # Bundling
-
-## Development
-
-To bundle in dev mode use:
-
-    uv run efec dev
-
-This is like what [esBuild](https://esbuild.github.io/) does for Vite
 
 ## For distribution
 
@@ -70,18 +55,26 @@ To build a distributable .pyz file run:
 
 This is like what what [Rollup](https://rollupjs.org/) does for Vite
 
+## Development
+
+To bundle in dev mode with reload:
+
+    uv run efec dev
+
+This is like what [esBuild](https://esbuild.github.io/) does for Vite
+
 # Building from source
 
 ### Requirements
 
-To build the project from source you need two cli tools:
+To build effectual from source you need two cli tools:
 
 1) [uv](https://docs.astral.sh/uv/#getting-started)
 2) [justfile](https://just.systems/man/en/installation.html)
 
 ### Process
 
-1) CD to the project directory and run:
+1) cd to the project root directory and run:
 
         just setup
 
