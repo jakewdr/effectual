@@ -5,7 +5,6 @@ from time import perf_counter
 from typing import Any
 
 from .colors import completeColor, fileColor, folderColor, tagColor
-from .prebundle import preparePackages
 from .tomlHash import dumpHashes, getHash, loadConfig, loadToml
 
 
@@ -120,12 +119,16 @@ def main() -> None:
         if currentHash["hashes"] != lastHash:
             with open(uvHashPath, "w") as file:
                 dumpHashes(currentHash, file)
+            from .prebundle import preparePackages
+
             preparePackages()
         else:
             freshHash = False
     else:
         with open(uvHashPath, "x") as file:
             dumpHashes(currentHash, file)
+        from .prebundle import preparePackages
+
         preparePackages()
 
     bundleFiles(
