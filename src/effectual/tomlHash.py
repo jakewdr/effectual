@@ -1,9 +1,17 @@
 from io import TextIOWrapper
 from pathlib import Path
 from typing import Any
+from zlib import crc32
 
 import rtoml
-from blake3 import blake3
+
+DEFAULT_CONFIG: dict[str, Any] = {
+    "sourceDirectory": "./src/",
+    "outputDirectory": "./dist/",
+    "outputFileName": "bundle.pyz",
+    "minification": True,
+    "compressionLevel": 5,
+}
 
 
 def loadToml(tomlFile: str | Path) -> dict[str, Any]:
@@ -21,36 +29,39 @@ def loadToml(tomlFile: str | Path) -> dict[str, Any]:
     """
     try:
         with open(tomlFile, "r", encoding="utf-8") as file:
-            return dict(rtoml.load(file))
+            return rtoml.load(file)
     except ValueError as e:
         raise RuntimeError(f"Invalid TOML in {tomlFile}: {e}")
     except FileNotFoundError:
         raise RuntimeError(f"TOML file {tomlFile} not found.")
 
 
-def loadConfig(configPath: str = "./pyproject.toml") -> dict[Any, Any]:
+def extractConfig(pyprojectData: dict[str, Any]) -> dict[str, Any]:
+    """Extracts effectual config from parsed pyproject data
+
+    Args:
+        pyprojectData (dict[str, Any]): Parsed pyproject.toml dictionary
+
+    Returns:
+        dict[str, Any]: Dictionary containing effectual config
+    """
+    try:
+        return pyprojectData["tool"]["effectual"]
+    except KeyError:
+        # TODO: Add Printed Warning here that defaults are being used
+        return DEFAULT_CONFIG.copy()
+
+
+def loadConfig(configPath: str = "./pyproject.toml") -> dict[str, Any]:
     """Loads effectual config from a file
 
     Args:
         configPath (str): Path to the config file
 
     Returns:
-        dict: Dictionary containing effectual config
+        dict[str, Any]: Dictionary containing effectual config
     """
-    configData: dict[str, Any] = loadToml(configPath)
-    try:
-        configData = configData["tool"]["effectual"]
-    except KeyError:
-        # TODO: Add Printed Warning here that defaults are being used
-        configData = {
-            "sourceDirectory": "./src/",
-            "outputDirectory": "./dist/",
-            "outputFileName": "bundle.pyz",
-            "minification": True,
-            "compressionLevel": 5,
-        }
-
-    return configData
+    return extractConfig(loadToml(configPath))
 
 
 def dumpHashes(hashesToDump: dict[str, dict[str, str]], file: TextIOWrapper) -> None:
@@ -64,7 +75,7 @@ def dumpHashes(hashesToDump: dict[str, dict[str, str]], file: TextIOWrapper) -> 
 
 
 def getHash(filePath: Path) -> str:
-    """Creates a Blake3 Hash from a file
+    """Creates a CRC32 hash with file size from a file
 
     Args:
         filePath (Path): Path to the file
@@ -72,4 +83,5 @@ def getHash(filePath: Path) -> str:
     Returns:
         str: String of the hash
     """
-    return blake3().update_mmap(filePath).hexdigest()
+    data: bytes = filePath.read_bytes()
+    return f"{crc32(data):08x}-{len(data)}"

@@ -5,7 +5,7 @@ from time import perf_counter
 from typing import Any
 
 from .colors import completeColor, fileColor, folderColor, tagColor
-from .tomlHash import dumpHashes, getHash, loadConfig, loadToml
+from .tomlHash import dumpHashes, extractConfig, getHash, loadToml
 
 
 def bundleFiles(
@@ -36,11 +36,16 @@ def bundleFiles(
     if minification:
         from .minification import minifyFile, minifyToString
 
+    compression: int = (
+        zipfile.ZIP_STORED if compressionLevel == 0 else zipfile.ZIP_DEFLATED
+    )
+    compressLevel: int | None = None if compressionLevel == 0 else compressionLevel
+
     with zipfile.ZipFile(
         outputPath,
         "w",
-        compresslevel=compressionLevel,
-        compression=zipfile.ZIP_DEFLATED,  # Other forms of compression aren't supported
+        compresslevel=compressLevel,
+        compression=compression,  # Other forms of compression aren't supported
     ) as bundler:
         cachePath: Path = Path("./.effectual_cache/cachedPackages")
         if cachePath.exists():
@@ -82,7 +87,8 @@ def main() -> None:
         RuntimeError: In the event there is no source directory
     """
 
-    configData: dict[str, Any] = loadConfig("./pyproject.toml")
+    pyprojectData: dict[str, Any] = loadToml("./pyproject.toml")
+    configData: dict[str, Any] = extractConfig(pyprojectData)
 
     sourceDirectory: Path = Path(configData.get("sourceDirectory", "src/"))
     outputDirectory: Path = Path(configData.get("outputDirectory", "out/"))
@@ -115,21 +121,17 @@ def main() -> None:
     freshHash: bool = True  # Whether or not to re-optimise deps
 
     if uvHashPath.exists():
-        lastHash: dict[str, Any] = loadToml(uvHashPath).get("hashes")  # ty: ignore[invalid-assignment]
-        if currentHash["hashes"] != lastHash:
-            with open(uvHashPath, "w") as file:
-                dumpHashes(currentHash, file)
-            from .prebundle import preparePackages
-
-            preparePackages()
-        else:
+        lastHash: dict[str, Any] | None = loadToml(uvHashPath).get("hashes")
+        if currentHash["hashes"] == lastHash:
             freshHash = False
-    else:
-        with open(uvHashPath, "x") as file:
+
+    if freshHash:
+        with open(uvHashPath, "w", encoding="utf-8") as file:
             dumpHashes(currentHash, file)
         from .prebundle import preparePackages
 
-        preparePackages()
+        dependencies: list[str] = pyprojectData.get("project", {}).get("dependencies", [])
+        preparePackages(dependencies)
 
     bundleFiles(
         sourceDirectory,
