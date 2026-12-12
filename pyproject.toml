@@ -20,7 +20,6 @@ classifiers = [
     "Programming Language :: Python :: Implementation :: CPython",
 ]
 dependencies = [
-    "blake3>=1.0.11",
     "python-minifier>=2.11.3",
     "rtoml>=0.11",
     "termcolor>=2.4",
